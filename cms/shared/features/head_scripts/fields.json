@@ -1,6 +1,20 @@
 {
   "globalOptions": [
     { "label": "GTM ID", "name": "gtm_id", "type": "text" },
+    {
+      "label": "GTM Server URL",
+      "name": "gtm_server_url",
+      "type": "text",
+      "instructions": "Optional. Where a server-side GTM container serves gtm.js and ns.html: a URL such as https://sgtm.example.com, or a path on this site such as /metrics. GTM and its noscript fallback then load from there instead of Google. Leave empty to load GTM from Google."
+    },
+    {
+      "label": "GTM Custom Snippet",
+      "name": "gtm_custom_snippet",
+      "type": "textarea",
+      "rows": 6,
+      "new_lines": "",
+      "instructions": "Optional. A server-side GTM provider's own install code for the head, pasted as given, for a loader the standard snippet can't express (Stape's, for example). It replaces the standard snippet and runs on every page. Keep GTM ID and GTM Server URL set for the noscript fallback."
+    },
     { "label": "GTAG ID", "name": "gtag_id", "type": "text" },
     {
       "label": "External Scripts",
