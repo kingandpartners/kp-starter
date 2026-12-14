@@ -235,7 +235,9 @@ class ApiController {
     foreach( $languages as $language ) {
       $lang = $language['code'];
       if ($current_lang && $lang !== $current_lang) $sitepress->switch_lang($lang);
-      $response[$lang] = $this->get_options_data();
+      // A feature can drop groups the frontend never reads (text_files does,
+      // for robots.txt and llms.txt).
+      $response[$lang] = array_values(apply_filters('ep_global_options', $this->get_options_data()));
       if ($current_lang && $lang !== $current_lang) $sitepress->switch_lang($current_lang);
     }
     return $response;
