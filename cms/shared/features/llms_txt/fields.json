@@ -1,0 +1,12 @@
+{
+  "globalOptions": [
+    {
+      "label": "Llms Txt",
+      "name": "llms_txt",
+      "type": "textarea",
+      "rows": 20,
+      "new_lines": "",
+      "instructions": "Served as plain text at /llms.txt on this site's domain. Write it in the llms.txt markdown format (https://llmstxt.org): a # title, a > summary, then ## sections of links. Leave it empty to serve no llms.txt."
+    }
+  ]
+}
