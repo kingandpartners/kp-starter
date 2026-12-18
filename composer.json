@@ -68,7 +68,8 @@
       "php tests/generator.php",
       "php tests/normalize-links.php",
       "php tests/head-scripts.php",
-      "php tests/text-files.php"
+      "php tests/text-files.php",
+      "php tests/site-urls.php"
     ]
   }
 }

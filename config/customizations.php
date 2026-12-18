@@ -1,6 +1,7 @@
 <?php
 
 use Roots\WPConfig\Config;
+use Roots\WPConfig\Exceptions\UndefinedConfigKeyException;
 
 use function Env\env;
 
@@ -27,12 +28,21 @@ Config::define('AS3CF_SETTINGS', serialize(array(
 $frontend_domain = env('FRONTEND_DOMAIN') ?? 'localhost:8080';
 $wp_domain       = env('WP_DOMAIN') ?? 'nuxt-ssr.test';
 
-// Conditionally include generated SITE_URLS mapping if present
+// SITE_URLS maps the admin host to the frontend (UrlModification\modify_url).
+// `wp kp multisite generate` writes the mapping to generated-site-urls.php, but
+// project-toolkit's deploy creates it empty when missing so Docker can mount it,
+// and on a single site nothing fills it. Fall back to WP_DOMAIN =>
+// FRONTEND_DOMAIN whenever the file didn't define SITE_URLS (#25). The file
+// uses Config::define, which isn't applied until Config::apply, so look in
+// Config rather than calling defined().
 $project_root = getenv('PROJECT_ROOT') ?: dirname(__DIR__, 5);
 $generated_site_urls = $project_root . '/wordpress/config/generated-site-urls.php';
 if (file_exists($generated_site_urls)) {
   require_once $generated_site_urls;
-} else {
+}
+try {
+  Config::get('SITE_URLS');
+} catch (UndefinedConfigKeyException $e) {
   Config::define(
     'SITE_URLS',
     array(
