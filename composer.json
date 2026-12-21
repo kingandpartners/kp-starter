@@ -70,7 +70,8 @@
       "php tests/head-scripts.php",
       "php tests/text-files.php",
       "php tests/site-urls.php",
-      "php tests/admin-noindex.php"
+      "php tests/admin-noindex.php",
+      "php tests/front-page-urls.php"
     ]
   }
 }

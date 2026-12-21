@@ -22,15 +22,8 @@ add_filter('ep_post_data', function($data, $obj) {
   return $data;
 }, 10, 2);
 
-function set_url_post_meta( $id, $obj, $update ) {
-  // do not set url for revisions as they are not looked up by url and this
-  // also causes the non-revision version of the page to be set incorrectly
-  if ('revision' === $obj->post_type) return;
-  $permalink = get_the_permalink($obj->ID);
-  update_post_meta($obj->ID, '_url', $permalink);
-}
-
-add_action('wp_insert_post', 'NuxtPress\set_url_post_meta', 10, 3);
+// _url, the meta get-by-url looks posts up by.
+require __DIR__ . '/urls.php';
 
 // remove Attributes for custom post types to remove confusion over selecting
 // a Template
